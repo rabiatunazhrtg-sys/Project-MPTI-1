@@ -1,0 +1,577 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.silk{font-family:'Nunito',sans-serif;background:#f0f4f8;min-height:640px}
+.screen{display:none}.screen.active{display:block}
+.login-page{min-height:640px;background:#f0f4f8;display:flex;align-items:center;justify-content:center}
+.login-card{background:#fff;border-radius:16px;padding:2.5rem 2rem;width:360px;border:1px solid #dde3ed}
+.silk-logo{text-align:center;margin-bottom:1.8rem}
+.logo-full{display:inline-block;background:#0c2461;color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;padding:12px 20px;border-radius:10px;margin-bottom:8px;line-height:1.4;max-width:280px}
+.logo-abbr{font-size:10px;color:#aab0c0;margin-top:4px;letter-spacing:2px}
+.silk-logo .sub{font-size:11px;color:#aab0c0;margin-top:2px}
+.fl{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.fl label{font-size:12px;font-weight:600;color:#3a4a6b}
+.fl input{padding:9px 12px;border:1px solid #dde3ed;border-radius:8px;font-size:13px;font-family:'Nunito',sans-serif;color:#1a2340;background:#f7f9fc;outline:none}
+.fl input:focus{border-color:#0c2461;background:#fff}
+.btn-navy{width:100%;padding:10px;background:#0c2461;color:#fff;border:none;border-radius:8px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.btn-navy:hover{background:#0a1e52}
+.app{display:flex;min-height:640px;background:#f0f4f8}
+.sb{width:190px;flex-shrink:0;background:#0c2461;display:flex;flex-direction:column}
+.sb-logo{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo .t{color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px;line-height:1.4}
+.sb-logo .s{color:rgba(255,255,255,.4);font-size:8px;margin-top:3px;letter-spacing:1px}
+.sb-sec{padding:10px 14px 4px;font-size:9px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.ni{padding:8px 14px;font-size:12px;font-weight:500;color:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;gap:8px;border-left:3px solid transparent;margin:1px 0}
+.ni:hover{background:rgba(255,255,255,.08);color:#fff}
+.ni.on{background:rgba(255,255,255,.12);color:#fff;border-left:3px solid #4fc3f7;font-weight:700}
+.ni .bn{margin-left:auto;background:rgba(255,255,255,.2);border-radius:10px;font-size:9px;padding:1px 6px;color:#fff}
+.sb-bot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding:10px 14px;font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;gap:8px}
+.sb-bot:hover{color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid #dde3ed;padding:11px 18px;display:flex;align-items:center;justify-content:space-between}
+.tb-l{font-size:14px;font-weight:700;color:#0c2461}
+.tb-r{display:flex;align-items:center;gap:10px;font-size:12px;color:#6b7a99}
+.tb-av{width:30px;height:30px;border-radius:50%;background:#0c2461;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.tb-role{background:#e8f0fe;color:#0c2461;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+.content{flex:1;padding:16px;overflow:auto}
+.pg-hdr{margin-bottom:14px}
+.pg-hdr h2{font-size:15px;font-weight:700;color:#0c2461;margin-bottom:2px}
+.pg-hdr p{font-size:11px;color:#8a93a8}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #dde3ed;border-radius:12px;padding:12px 14px;border-top:3px solid #0c2461}
+.stat-lbl{font-size:10px;font-weight:700;color:#8a93a8;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:700;color:#0c2461}
+.stat-sub{font-size:10px;color:#aab0c0;margin-top:2px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.feat-card{background:#fff;border:1px solid #dde3ed;border-radius:12px;padding:14px;cursor:pointer}
+.feat-card:hover{border-color:#0c2461}
+.feat-icon{font-size:22px;margin-bottom:8px}
+.feat-title{font-size:12px;font-weight:700;color:#0c2461;margin-bottom:3px}
+.feat-desc{font-size:10px;color:#8a93a8;line-height:1.4}
+.feat-arrow{font-size:10px;color:#aab0c0;margin-top:6px}
+.two-col{display:grid;grid-template-columns:1fr 230px;gap:10px}
+.panel{background:#fff;border:1px solid #dde3ed;border-radius:12px;overflow:hidden}
+.ph{padding:10px 14px;border-bottom:1px solid #f0f4f8;display:flex;align-items:center;justify-content:space-between}
+.ph-t{font-size:12px;font-weight:700;color:#0c2461}
+.ph-a{font-size:10px;color:#4fc3f7;cursor:pointer;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:11px;font-family:'Nunito',sans-serif}
+.tbl th{text-align:left;padding:8px 12px;background:#f7f9fc;color:#8a93a8;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #dde3ed}
+.tbl td{padding:8px 12px;border-bottom:1px solid #f0f4f8;color:#1a2340;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f0f6ff}
+.fc{font-family:'Fira Code',monospace;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9.5px;font-weight:600;font-family:'Fira Code',monospace}
+.b-baa{background:#e8f0fe;color:#0c2461}
+.b-bak{background:#fff3e0;color:#854F0B}
+.b-dkp{background:#e8f8f5;color:#0F6E56}
+.b-ok{background:#e8f8f5;color:#0F6E56}
+.b-warn{background:#fff3e0;color:#854F0B}
+.b-red{background:#FCEBEB;color:#A32D2D}
+.b-gray{background:#f0f4f8;color:#5F5E5A}
+.alert-box{border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:11px;font-weight:600;border-left:3px solid}
+.alert-red{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D}
+.alert-warn{background:#fff3e0;color:#854F0B;border-color:#EF9F27}
+.biro-card{background:#fff;border:1px solid #dde3ed;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.biro-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.biro-name{font-size:12px;font-weight:700}
+.biro-count{font-size:10px;color:#8a93a8}
+.prog-bar{height:6px;background:#f0f4f8;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;border-radius:3px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:9px;color:#aab0c0}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.srch{flex:1;padding:8px 12px;border:1px solid #dde3ed;border-radius:8px;font-size:12px;font-family:'Nunito',sans-serif;color:#1a2340;background:#fff}
+.sel{padding:7px 10px;border:1px solid #dde3ed;border-radius:8px;font-size:11px;font-family:'Nunito',sans-serif;color:#1a2340;background:#fff}
+.btn-outline{padding:7px 14px;border:1.5px solid #0c2461;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#0c2461;font-family:'Nunito',sans-serif}
+.btn-outline:hover{background:#0c2461;color:#fff}
+.btn-fill{padding:7px 14px;border:1.5px solid #0c2461;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;background:#0c2461;color:#fff;font-family:'Nunito',sans-serif}
+.btn-fill:hover{background:#0a1e52}
+.link-btn{background:none;border:none;font-size:11px;cursor:pointer;color:#0c2461;font-weight:600;text-decoration:underline;font-family:'Nunito',sans-serif}
+.link-btn:hover{color:#4fc3f7}
+.bread{font-size:10px;color:#aab0c0;margin-bottom:12px}
+.bread span{color:#0c2461;font-weight:600}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.ff{display:flex;flex-direction:column;gap:4px}
+.ff label{font-size:11px;font-weight:700;color:#3a4a6b}
+.ff input,.ff select{padding:8px 10px;border:1px solid #dde3ed;border-radius:8px;font-size:12px;font-family:'Nunito',sans-serif;color:#1a2340;background:#f7f9fc}
+.warn-box{background:#fffbf0;border:1px solid #f0c060;border-radius:8px;padding:8px 12px;font-size:10px;color:#854F0B;margin-bottom:12px;font-weight:600}
+.note-stripe{background:#e8f0fe;border-radius:8px;padding:8px 12px;font-size:10px;color:#0c2461;margin-top:12px;font-weight:600}
+.notif-full{background:#fff;border:1px solid #dde3ed;border-radius:12px;padding:10px 14px;margin-bottom:8px;border-left:3px solid #0c2461}
+.notif-full.read{border-left:3px solid #dde3ed}
+.nf-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.nf-title{font-size:12px;font-weight:700;color:#0c2461}
+.nf-time{font-size:9px;color:#aab0c0}
+.nf-body{font-size:11px;color:#1a2340;line-height:1.5}
+.nf-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.nf-src{font-size:10px;color:#8a93a8}
+.fltr{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.fltr label{font-size:10px;font-weight:700;color:#6b7a99}
+.fltr input,.fltr select{padding:5px 8px;border:1px solid #dde3ed;border-radius:6px;font-size:11px;font-family:'Nunito',sans-serif;color:#1a2340;background:#fff}
+.pg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pg-nav span{font-size:10px;color:#aab0c0}
+.pg-btns{display:flex;gap:6px}
+.tab-bar{display:flex;gap:5px;flex-wrap:wrap;background:#fff;border:1px solid #dde3ed;border-radius:10px;padding:8px 10px;margin-bottom:12px;align-items:center}
+.tab-btn{padding:5px 10px;border:1.5px solid #dde3ed;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;background:#fff;color:#6b7a99;font-family:'Nunito',sans-serif}
+.tab-btn:hover{border-color:#0c2461;color:#0c2461}
+.tab-btn.on{background:#0c2461;color:#fff;border-color:#0c2461}
+.tab-label{font-size:10px;color:#aab0c0;font-weight:700;white-space:nowrap}
+.kasus-box{background:#FCEBEB;border:1px solid #F7C1C1;border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.kasus-title{font-size:11px;font-weight:700;color:#A32D2D;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.kasus-item{font-size:11px;color:#791F1F;padding:4px 0;border-bottom:0.5px solid #F7C1C1;display:flex;align-items:flex-start;gap:6px}
+.kasus-item:last-child{border-bottom:none}
+.kasus-dot{width:6px;height:6px;border-radius:50%;background:#A32D2D;flex-shrink:0;margin-top:4px}
+.fc-wrap{background:#fff;border:1px solid #dde3ed;border-radius:12px;padding:16px;overflow-x:auto}
+.fc-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;background:#f7f9fc;border-radius:8px;border:1px solid #dde3ed}
+.lgi{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#3a4a6b}
+.lg-box{width:16px;height:16px;border-radius:4px;flex-shrink:0}
+.notif-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.nd-on{background:#0c2461}.nd-off{background:#dde3ed}
+</style>
+
+<h2 class="sr-only">Prototype SILK — Sistem Integrasi Layanan Kesiswaan, 7 layar interaktif dengan nama sistem lengkap, kasus nyata dari formulir, dan panel ketidaksesuaian data</h2>
+
+<div class="silk">
+
+<div class="tab-bar">
+  <span class="tab-label">Layar:</span>
+  <button class="tab-btn on" data-s="s-login">1 · Login</button>
+  <button class="tab-btn" data-s="s-dashboard">2 · Dashboard</button>
+  <button class="tab-btn" data-s="s-data">3 · Data Mahasiswi</button>
+  <button class="tab-btn" data-s="s-form">4 · Form Edit</button>
+  <button class="tab-btn" data-s="s-notif">5 · Notifikasi</button>
+  <button class="tab-btn" data-s="s-riwayat">6 · Riwayat</button>
+  <button class="tab-btn" data-s="s-flowchart">7 · Flowchart</button>
+</div>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen active">
+  <div class="login-page">
+    <div style="width:380px">
+      <div class="login-card">
+        <div class="silk-logo">
+          <div class="logo-full">Sistem Integrasi Layanan Kesiswaan</div>
+          <div class="logo-abbr">SILK · S2A25 · MPTI</div>
+        </div>
+        <div class="fl"><label>Username</label><input type="text" placeholder="admin@kampus.ac.id"></div>
+        <div class="fl"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn-navy" onclick="G('s-dashboard')">Masuk ke Sistem →</button>
+        <p style="font-size:10px;color:#aab0c0;text-align:center;margin-top:12px">Akses terbatas · Staf BAA / BAK / DKP</p>
+      </div>
+      <div class="note-stripe" style="margin-top:10px">
+        ℹ Sistem ini menghubungkan data BAA, BAK, dan DKP secara terpusat untuk mengurangi perbedaan informasi dan mempercepat layanan mahasiswi.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="s-dashboard" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo">
+        <div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div>
+        <div class="s">SILK · S2A25</div>
+      </div>
+      <div style="padding-top:6px">
+        <div class="ni on"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni" onclick="G('s-data')"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni" onclick="G('s-notif')"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi<span class="bn">3</span></div>
+        <div class="ni" onclick="G('s-riwayat')"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni" onclick="G('s-flowchart')"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Dashboard</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="pg-hdr"><h2>Selamat Datang di SILK</h2><p>Ringkasan sinkronisasi data mahasiswi BAA · BAK · DKP</p></div>
+
+        <div class="kasus-box">
+          <div class="kasus-title"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:14px"></i>Kasus Aktif — Perlu Tindakan Segera</div>
+          <div class="kasus-item"><div class="kasus-dot"></div><div><strong>Aisyah Putri (2210103012)</strong> — Berstatus cuti di BAA namun masih tercatat aktif di BAK dan DKP selama 2 semester</div></div>
+          <div class="kasus-item"><div class="kasus-dot"></div><div><strong>Mariam Sholehah (2210103033)</strong> — KRS terlambat diperbarui di BAA, berisiko kehilangan bangku ujian</div></div>
+          <div class="kasus-item"><div class="kasus-dot"></div><div><strong>Nur Hasanah (2210103021)</strong> — UKT sudah dilunasi di BAK namun status pembayaran belum terupdate di BAA dan DKP</div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><div class="stat-lbl">Total Mahasiswi</div><div class="stat-val">1.247</div><div class="stat-sub">Aktif terdaftar</div></div>
+          <div class="stat" style="border-top-color:#0F6E56"><div class="stat-lbl">Data Sinkron</div><div class="stat-val" style="color:#0F6E56">1.242</div><div class="stat-sub">Data sudah selaras</div></div>
+          <div class="stat" style="border-top-color:#854F0B"><div class="stat-lbl">Notifikasi Aktif</div><div class="stat-val" style="color:#854F0B">3</div><div class="stat-sub">Belum dibaca</div></div>
+          <div class="stat" style="border-top-color:#A32D2D"><div class="stat-lbl">Tidak Sinkron</div><div class="stat-val" style="color:#A32D2D">5</div><div class="stat-sub">Perlu tindakan</div></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="feat-grid" style="margin-bottom:10px">
+              <div class="feat-card" onclick="G('s-data')"><div class="feat-icon">🎓</div><div class="feat-title">Data Mahasiswi</div><div class="feat-desc">Lihat & kelola data terintegrasi dari semua biro</div><div class="feat-arrow">Buka modul →</div></div>
+              <div class="feat-card"><div class="feat-icon">🏛️</div><div class="feat-title">BAA</div><div class="feat-desc">Status akademik, KRS, dan data kelulusan</div><div class="feat-arrow">Buka modul →</div></div>
+              <div class="feat-card"><div class="feat-icon">💳</div><div class="feat-title">BAK</div><div class="feat-desc">Status pembayaran SPP, cicilan, tagihan aktif</div><div class="feat-arrow">Buka modul →</div></div>
+              <div class="feat-card"><div class="feat-icon">🏠</div><div class="feat-title">DKP</div><div class="feat-desc">Status hunian asrama, perpindahan kamar</div><div class="feat-arrow">Buka modul →</div></div>
+              <div class="feat-card" onclick="G('s-notif')"><div class="feat-icon">🔔</div><div class="feat-title">Notifikasi</div><div class="feat-desc">Perubahan data yang memerlukan perhatian</div><div class="feat-arrow">3 belum dibaca →</div></div>
+              <div class="feat-card" onclick="G('s-flowchart')"><div class="feat-icon">🔀</div><div class="feat-title">Flowchart</div><div class="feat-desc">Alur sinkronisasi data antar biro secara visual</div><div class="feat-arrow">Lihat flowchart →</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="biro-card"><div class="biro-hdr"><span class="biro-name" style="color:#0c2461">BAA</span><span class="biro-count">987 / 1.247</span></div><div class="prog-bar"><div class="prog-fill" style="background:#0c2461;width:79%"></div></div><div class="prog-lbl"><span>Sinkronisasi</span><span>79%</span></div></div>
+            <div class="biro-card"><div class="biro-hdr"><span class="biro-name" style="color:#854F0B">BAK</span><span class="biro-count">1.108 / 1.247</span></div><div class="prog-bar"><div class="prog-fill" style="background:#EF9F27;width:89%"></div></div><div class="prog-lbl"><span>Sinkronisasi</span><span>89%</span></div></div>
+            <div class="biro-card" style="margin-bottom:0"><div class="biro-hdr"><span class="biro-name" style="color:#0F6E56">DKP</span><span class="biro-count">1.198 / 1.247</span></div><div class="prog-bar"><div class="prog-fill" style="background:#1D9E75;width:96%"></div></div><div class="prog-lbl"><span>Sinkronisasi</span><span>96%</span></div></div>
+          </div>
+        </div>
+        <div class="note-stripe">ℹ Sistem ini menghubungkan data BAA, BAK, dan DKP secara terpusat untuk mengurangi perbedaan informasi dan mempercepat layanan mahasiswi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA MAHASISWI -->
+<div id="s-data" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo"><div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div><div class="s">SILK · S2A25</div></div>
+      <div style="padding-top:6px">
+        <div class="ni" onclick="G('s-dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni on"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni" onclick="G('s-notif')"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi<span class="bn">3</span></div>
+        <div class="ni" onclick="G('s-riwayat')"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni" onclick="G('s-flowchart')"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Data Mahasiswi</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="bread">Dashboard / <span>Data Mahasiswi</span></div>
+        <div class="alert-box alert-red" style="margin-bottom:10px"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:13px;margin-right:4px"></i>5 mahasiswi memiliki data tidak sinkron antar biro — tinjau dan selesaikan segera.</div>
+        <div class="toolbar">
+          <input class="srch" type="text" placeholder="Cari nama atau NIM...">
+          <select class="sel"><option>Semua Biro</option><option>BAA</option><option>BAK</option><option>DKP</option></select>
+          <select class="sel"><option>Semua Status</option><option>Sinkron</option><option>Tidak Sinkron</option></select>
+          <button class="btn-fill" onclick="G('s-form')"><i class="ti ti-plus" aria-hidden="true"></i> Tambah</button>
+        </div>
+        <div class="panel">
+          <table class="tbl" style="table-layout:fixed;width:100%">
+            <thead><tr><th style="width:120px">Nama</th><th style="width:85px">NIM</th><th style="width:65px">Akademik</th><th style="width:65px">Keuangan</th><th style="width:75px">Asrama</th><th style="width:55px">Biro</th><th style="width:70px;text-align:center">Status</th><th style="width:45px;text-align:center">Aksi</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:700">Rabiatun Azhari</td><td class="fc">2210103048</td><td><span class="badge b-ok">Aktif</span></td><td><span class="badge b-ok">Lunas</span></td><td><span class="badge b-dkp">Dalam kamar</span></td><td><span class="badge b-baa">BAA</span></td><td style="text-align:center"><span class="badge b-ok">Sinkron</span></td><td style="text-align:center"><button class="link-btn" onclick="G('s-form')">Edit</button></td></tr>
+              <tr style="background:#fff8f8"><td style="font-weight:700">Nur Hasanah</td><td class="fc">2210103021</td><td><span class="badge b-ok">Aktif</span></td><td><span class="badge b-ok">Lunas</span></td><td><span class="badge b-gray">Luar asrama</span></td><td><span class="badge b-bak">BAK</span></td><td style="text-align:center"><span class="badge b-red">Tdk Sinkron</span></td><td style="text-align:center"><button class="link-btn" onclick="G('s-form')">Edit</button></td></tr>
+              <tr><td style="font-weight:700">Fatimah Zahra</td><td class="fc">2210103067</td><td><span class="badge b-ok">Aktif</span></td><td><span class="badge b-ok">Lunas</span></td><td><span class="badge b-warn">Pindah kamar</span></td><td><span class="badge b-dkp">DKP</span></td><td style="text-align:center"><span class="badge b-ok">Sinkron</span></td><td style="text-align:center"><button class="link-btn" onclick="G('s-form')">Edit</button></td></tr>
+              <tr style="background:#fff8f8"><td style="font-weight:700">Aisyah Putri</td><td class="fc">2210103012</td><td><span class="badge b-warn">Cuti</span></td><td><span class="badge b-ok">Aktif</span></td><td><span class="badge b-ok">Aktif</span></td><td><span class="badge b-baa">BAA</span></td><td style="text-align:center"><span class="badge b-red">Tdk Sinkron</span></td><td style="text-align:center"><button class="link-btn" onclick="G('s-form')">Edit</button></td></tr>
+              <tr style="background:#fff8f8"><td style="font-weight:700">Mariam Sholehah</td><td class="fc">2210103033</td><td><span class="badge b-red">KRS Terlambat</span></td><td><span class="badge b-ok">Lunas</span></td><td><span class="badge b-dkp">Dalam kamar</span></td><td><span class="badge b-dkp">DKP</span></td><td style="text-align:center"><span class="badge b-red">Tdk Sinkron</span></td><td style="text-align:center"><button class="link-btn" onclick="G('s-form')">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pg-nav"><span>Menampilkan 5 dari 1.247 mahasiswi · 3 baris merah = tidak sinkron</span><div class="pg-btns"><button class="btn-outline">← Prev</button><button class="btn-outline">Next →</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM EDIT -->
+<div id="s-form" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo"><div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div><div class="s">SILK · S2A25</div></div>
+      <div style="padding-top:6px">
+        <div class="ni" onclick="G('s-dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni on"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni" onclick="G('s-notif')"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi</div>
+        <div class="ni" onclick="G('s-riwayat')"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni" onclick="G('s-flowchart')"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Form Edit Data</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="bread">Dashboard / <button class="link-btn" onclick="G('s-data')">Data Mahasiswi</button> / <span>Edit Data</span></div>
+        <div class="panel" style="padding:16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f0f4f8">
+            <div style="width:40px;height:40px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#0c2461">NH</div>
+            <div><div style="font-size:14px;font-weight:700;color:#0c2461">Nur Hasanah</div><div class="fc" style="font-size:11px;color:#8a93a8">2210103021 · Semester 5</div></div>
+            <span class="badge b-red" style="margin-left:auto">Data Tidak Sinkron</span>
+          </div>
+          <div class="alert-box alert-warn"><i class="ti ti-info-circle" aria-hidden="true" style="font-size:13px;margin-right:4px"></i>BAK mencatat UKT sudah lunas, namun status di BAA dan DKP belum diperbarui. Harap sesuaikan data di bawah.</div>
+          <div class="warn-box">⚠ Perubahan data akan otomatis disinkronkan ke semua biro dan memicu notifikasi ke BAK & DKP.</div>
+          <div class="form-grid">
+            <div class="ff"><label>Nama Mahasiswi</label><input type="text" value="Nur Hasanah" readonly></div>
+            <div class="ff"><label>NIM</label><input type="text" value="2210103021" readonly></div>
+            <div class="ff"><label>Status Akademik</label><select><option>Aktif</option><option>Cuti</option><option>Non-aktif</option></select></div>
+            <div class="ff"><label>Status Pembayaran (BAK)</label><select><option selected>Lunas</option><option>Cicilan</option><option>Belum bayar</option></select></div>
+            <div class="ff"><label>Status Asrama (DKP)</label><select><option>Dalam asrama</option><option selected>Luar asrama</option><option>Pindah kamar</option></select></div>
+            <div class="ff"><label>Biro yang mengubah data</label><select><option selected>BAA</option><option>BAK</option><option>DKP</option></select></div>
+          </div>
+          <div class="ff" style="margin-bottom:14px"><label>Catatan Perubahan</label><input type="text" value="UKT sudah lunas per 30/05 — sinkronisasi ke BAA dan DKP"></div>
+          <div style="display:flex;gap:8px;padding-top:12px;border-top:1px solid #f0f4f8">
+            <button class="btn-fill" onclick="G('s-notif')">Simpan & Sinkronisasi →</button>
+            <button class="btn-outline" onclick="G('s-data')">Batal</button>
+          </div>
+        </div>
+        <div class="note-stripe">ℹ Data yang diubah oleh satu biro akan langsung terlihat di biro lain secara real-time melalui sistem sinkronisasi terpusat SILK.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFIKASI -->
+<div id="s-notif" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo"><div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div><div class="s">SILK · S2A25</div></div>
+      <div style="padding-top:6px">
+        <div class="ni" onclick="G('s-dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni" onclick="G('s-data')"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni on"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi<span class="bn">3</span></div>
+        <div class="ni" onclick="G('s-riwayat')"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni" onclick="G('s-flowchart')"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Notifikasi Perubahan</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="bread">Dashboard / <span>Notifikasi</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:13px;font-weight:700;color:#0c2461">3 notifikasi belum dibaca</div><button class="btn-outline" style="font-size:10px">Tandai semua sudah dibaca</button></div>
+        <div class="notif-full" style="border-left-color:#A32D2D">
+          <div class="nf-hdr"><span class="nf-title" style="color:#A32D2D"><span class="notif-dot nd-on" style="background:#A32D2D"></span>Ketidaksesuaian data — status cuti tidak sinkron</span><span class="nf-time">Hari ini, 10:02 WIB</span></div>
+          <div class="nf-body"><strong>Aisyah Putri (2210103012)</strong> berstatus Cuti di BAA namun masih tercatat Aktif di BAK dan DKP. Kondisi ini berlangsung selama 2 semester. Harap segera sinkronkan.</div>
+          <div class="nf-foot"><div class="nf-src"><span class="badge b-baa">BAA</span> <span style="color:#aab0c0">→ perlu diperbarui di</span> <span class="badge b-bak">BAK</span> <span class="badge b-dkp">DKP</span></div><button class="link-btn" onclick="G('s-form')">Perbaiki sekarang</button></div>
+        </div>
+        <div class="notif-full">
+          <div class="nf-hdr"><span class="nf-title"><span class="notif-dot nd-on"></span>UKT sudah lunas — sinkronisasi diperlukan</span><span class="nf-time">Hari ini, 08:55 WIB</span></div>
+          <div class="nf-body">BAK mencatat UKT <strong>Nur Hasanah (2210103021)</strong> sudah dilunasi per 30/05, namun status di BAA dan DKP masih menunjukkan cicilan.</div>
+          <div class="nf-foot"><div class="nf-src"><span class="badge b-bak">BAK</span> <span style="color:#aab0c0">→ sinkron ke</span> <span class="badge b-baa">BAA</span> <span class="badge b-dkp">DKP</span></div><button class="link-btn">Tandai sudah dibaca</button></div>
+        </div>
+        <div class="notif-full">
+          <div class="nf-hdr"><span class="nf-title"><span class="notif-dot nd-on"></span>KRS belum diperbarui — risiko kehilangan bangku ujian</span><span class="nf-time">Kemarin, 14:20 WIB</span></div>
+          <div class="nf-body">Data KRS <strong>Mariam Sholehah (2210103033)</strong> terlambat diperbarui di BAA. Jika tidak segera diselesaikan, mahasiswi berisiko tidak dapat mengikuti ujian.</div>
+          <div class="nf-foot"><div class="nf-src"><span class="badge b-baa">BAA</span> <span style="color:#aab0c0">→ perlu konfirmasi</span> <span class="badge b-bak">BAK</span></div><button class="link-btn">Tandai sudah dibaca</button></div>
+        </div>
+        <div class="notif-full read">
+          <div class="nf-hdr"><span class="nf-title" style="color:#8a93a8"><span class="notif-dot nd-off"></span>Perpindahan kamar asrama diajukan</span><span class="nf-time">Kemarin, 16:30 WIB</span></div>
+          <div class="nf-body" style="color:#8a93a8">DKP memperbarui status asrama <strong>Fatimah Zahra (2210103067)</strong> — perpindahan kamar diajukan dan sudah dikonfirmasi.</div>
+          <div class="nf-foot"><div class="nf-src"><span class="badge b-dkp">DKP</span> <span style="color:#aab0c0">→ sinkron ke</span> <span class="badge b-baa">BAA</span> <span class="badge b-bak">BAK</span></div><span style="font-size:10px;color:#aab0c0">Sudah dibaca ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIWAYAT -->
+<div id="s-riwayat" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo"><div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div><div class="s">SILK · S2A25</div></div>
+      <div style="padding-top:6px">
+        <div class="ni" onclick="G('s-dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni" onclick="G('s-data')"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni" onclick="G('s-notif')"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi</div>
+        <div class="ni on"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni" onclick="G('s-flowchart')"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Riwayat Sinkronisasi</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="bread">Dashboard / <span>Riwayat Sinkronisasi</span></div>
+        <div class="fltr"><label>Dari</label><input type="date" value="2025-05-01"><label>Sampai</label><input type="date" value="2025-05-31"><label>Biro</label><select><option>Semua Biro</option><option>BAA</option><option>BAK</option><option>DKP</option></select><label>Status</label><select><option>Semua</option><option>Berhasil</option><option>Tidak Sinkron</option></select><button class="btn-fill" style="font-size:10px">Filter</button><button class="btn-outline" style="font-size:10px">Ekspor</button></div>
+        <div class="panel">
+          <table class="tbl" style="table-layout:fixed;width:100%">
+            <thead><tr><th style="width:80px">Waktu</th><th style="width:115px">Mahasiswi</th><th style="width:50px">Dari</th><th style="width:85px">Ke Biro</th><th style="width:110px">Jenis</th><th style="width:70px;text-align:center">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="fc" style="font-size:10px;color:#8a93a8">31/05 10:02</td><td style="font-weight:700">Aisyah Putri</td><td><span class="badge b-baa">BAA</span></td><td><span class="badge b-bak">BAK</span> <span class="badge b-dkp">DKP</span></td><td style="font-size:11px">Status cuti</td><td style="text-align:center"><span class="badge b-red">Tdk Sinkron</span></td></tr>
+              <tr><td class="fc" style="font-size:10px;color:#8a93a8">31/05 08:55</td><td style="font-weight:700">Nur Hasanah</td><td><span class="badge b-bak">BAK</span></td><td><span class="badge b-baa">BAA</span> <span class="badge b-dkp">DKP</span></td><td style="font-size:11px">Pelunasan UKT</td><td style="text-align:center"><span class="badge b-warn">Sebagian</span></td></tr>
+              <tr><td class="fc" style="font-size:10px;color:#8a93a8">30/05 14:20</td><td style="font-weight:700">Mariam Sholehah</td><td><span class="badge b-baa">BAA</span></td><td><span class="badge b-bak">BAK</span></td><td style="font-size:11px">KRS terlambat</td><td style="text-align:center"><span class="badge b-red">Tdk Sinkron</span></td></tr>
+              <tr><td class="fc" style="font-size:10px;color:#8a93a8">30/05 16:30</td><td style="font-weight:700">Fatimah Zahra</td><td><span class="badge b-dkp">DKP</span></td><td><span class="badge b-baa">BAA</span> <span class="badge b-bak">BAK</span></td><td style="font-size:11px">Pindah kamar</td><td style="text-align:center"><span class="badge b-ok">Berhasil</span></td></tr>
+              <tr><td class="fc" style="font-size:10px;color:#8a93a8">29/05 09:10</td><td style="font-weight:700">Rabiatun Azhari</td><td><span class="badge b-baa">BAA</span></td><td><span class="badge b-bak">BAK</span> <span class="badge b-dkp">DKP</span></td><td style="font-size:11px">Status akademik</td><td style="text-align:center"><span class="badge b-ok">Berhasil</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pg-nav"><span>Menampilkan 5 dari 142 log aktivitas</span><div class="pg-btns"><button class="btn-outline">← Prev</button><button class="btn-outline">Next →</button></div></div>
+        <div class="note-stripe">ℹ Sistem ini menghubungkan data BAA, BAK, dan DKP secara terpusat untuk mengurangi perbedaan informasi dan mempercepat layanan mahasiswi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOWCHART -->
+<div id="s-flowchart" class="screen">
+  <div class="app">
+    <div class="sb">
+      <div class="sb-logo"><div class="t">Sistem Integrasi<br>Layanan Kesiswaan</div><div class="s">SILK · S2A25</div></div>
+      <div style="padding-top:6px">
+        <div class="ni" onclick="G('s-dashboard')"><i class="ti ti-layout-dashboard" aria-hidden="true" style="font-size:15px"></i>Dashboard</div>
+        <div class="ni" onclick="G('s-data')"><i class="ti ti-users" aria-hidden="true" style="font-size:15px"></i>Data Mahasiswi</div>
+        <div class="sb-sec">Biro</div>
+        <div class="ni"><i class="ti ti-school" aria-hidden="true" style="font-size:15px"></i>BAA</div>
+        <div class="ni"><i class="ti ti-cash" aria-hidden="true" style="font-size:15px"></i>BAK</div>
+        <div class="ni"><i class="ti ti-home" aria-hidden="true" style="font-size:15px"></i>DKP</div>
+        <div class="sb-sec">Sistem</div>
+        <div class="ni" onclick="G('s-notif')"><i class="ti ti-bell" aria-hidden="true" style="font-size:15px"></i>Notifikasi</div>
+        <div class="ni" onclick="G('s-riwayat')"><i class="ti ti-history" aria-hidden="true" style="font-size:15px"></i>Riwayat</div>
+        <div class="ni on"><i class="ti ti-sitemap" aria-hidden="true" style="font-size:15px"></i>Flowchart</div>
+      </div>
+      <div class="sb-bot" onclick="G('s-login')"><i class="ti ti-logout" aria-hidden="true" style="font-size:15px"></i>Keluar</div>
+    </div>
+    <div class="main">
+      <div class="topbar"><div class="tb-l">Flowchart Alur Sinkronisasi</div><div class="tb-r"><span class="tb-role">Admin BAA</span><span>Siti Rahmawati</span><div class="tb-av">SR</div></div></div>
+      <div class="content">
+        <div class="bread">Dashboard / <span>Flowchart</span></div>
+        <div class="pg-hdr"><h2>Alur Sinkronisasi Data SILK</h2><p>Proses pembaruan data dari biro ke sistem terpusat dan distribusinya ke biro lain secara otomatis</p></div>
+        <div class="fc-legend">
+          <div class="lgi"><div class="lg-box" style="background:#e8f0fe;border:1.5px solid #0c2461"></div>Biro BAA</div>
+          <div class="lgi"><div class="lg-box" style="background:#fff3e0;border:1.5px solid #EF9F27"></div>Biro BAK</div>
+          <div class="lgi"><div class="lg-box" style="background:#e8f8f5;border:1.5px solid #1D9E75"></div>Biro DKP</div>
+          <div class="lgi"><div class="lg-box" style="background:#f3f0ff;border:1.5px solid #7F77DD"></div>Sistem SILK</div>
+          <div class="lgi"><div class="lg-box" style="background:#FCEBEB;border:1.5px solid #A32D2D"></div>Error / Tidak Sinkron</div>
+          <div class="lgi"><div class="lg-box" style="background:#f5f5f5;border:1.5px solid #888;border-radius:50%"></div>Mulai / Selesai</div>
+        </div>
+        <div class="fc-wrap">
+          <svg width="100%" viewBox="0 0 680 1060" role="img">
+            <title>Flowchart alur sinkronisasi data SILK</title>
+            <desc>Diagram alur lengkap proses pembaruan dan sinkronisasi data mahasiswi antara BAA, BAK, DKP melalui sistem SILK terpusat, termasuk penanganan data tidak sinkron</desc>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <ellipse cx="340" cy="36" rx="60" ry="22" fill="#f5f5f5" stroke="#555" stroke-width="1.5"/>
+            <text x="340" y="36" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#333">Mulai</text>
+
+            <line x1="340" y1="58" x2="340" y2="86" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="220" y="88" width="240" height="44" rx="8" fill="#e8f0fe" stroke="#0c2461" stroke-width="1.5"/>
+            <text x="340" y="106" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#0c2461">Staf biro login ke SILK</text>
+            <text x="340" y="122" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#185FA5">BAA / BAK / DKP</text>
+
+            <line x1="340" y1="132" x2="340" y2="160" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="205" y="162" width="270" height="44" rx="8" fill="#e8f0fe" stroke="#0c2461" stroke-width="1.5"/>
+            <text x="340" y="180" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#0c2461">Pilih mahasiswi &amp; buka form edit</text>
+            <text x="340" y="196" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#185FA5">Cari nama / NIM di Data Mahasiswi</text>
+
+            <line x1="340" y1="206" x2="340" y2="234" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="220" y="236" width="240" height="44" rx="8" fill="#e8f0fe" stroke="#0c2461" stroke-width="1.5"/>
+            <text x="340" y="254" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#0c2461">Input perubahan data</text>
+            <text x="340" y="270" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#185FA5">Status akademik / pembayaran / asrama</text>
+
+            <line x1="340" y1="280" x2="340" y2="308" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <polygon points="340,310 425,352 340,394 255,352" fill="#fff" stroke="#888" stroke-width="1.5"/>
+            <text x="340" y="348" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#333">Data valid &amp;</text>
+            <text x="340" y="364" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#333">lengkap?</text>
+
+            <line x1="255" y1="352" x2="160" y2="352" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arr-red)"/>
+            <text x="208" y="343" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" font-weight="700" fill="#A32D2D">Tidak</text>
+            <rect x="70" y="326" width="90" height="38" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.2"/>
+            <text x="115" y="341" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="11" font-weight="600" fill="#A32D2D">Tampilkan</text>
+            <text x="115" y="357" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="11" font-weight="600" fill="#A32D2D">pesan error</text>
+            <path d="M70 345 L44 345 L44 258 L220 258" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+
+            <line x1="340" y1="394" x2="340" y2="422" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr-green)"/>
+            <text x="356" y="410" font-family="Nunito,sans-serif" font-size="10" font-weight="700" fill="#0F6E56">Ya</text>
+
+            <rect x="185" y="424" width="310" height="48" rx="8" fill="#f3f0ff" stroke="#7F77DD" stroke-width="1.5"/>
+            <text x="340" y="442" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#534AB7">SILK memproses sinkronisasi</text>
+            <text x="340" y="460" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#7F77DD">Update database terpusat secara otomatis</text>
+
+            <line x1="340" y1="472" x2="340" y2="500" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="185" y="502" width="310" height="44" rx="8" fill="#f3f0ff" stroke="#7F77DD" stroke-width="1.5"/>
+            <text x="340" y="524" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#534AB7">Distribusi data ke semua biro</text>
+
+            <line x1="255" y1="546" x2="120" y2="588" stroke="#0c2461" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="340" y1="546" x2="340" y2="588" stroke="#EF9F27" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="425" y1="546" x2="560" y2="588" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="40" y="590" width="160" height="52" rx="8" fill="#e8f0fe" stroke="#0c2461" stroke-width="1.5"/>
+            <text x="120" y="608" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#0c2461">BAA diperbarui</text>
+            <text x="120" y="626" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#185FA5">Status akademik &amp; KRS</text>
+
+            <rect x="220" y="590" width="240" height="52" rx="8" fill="#fff3e0" stroke="#EF9F27" stroke-width="1.5"/>
+            <text x="340" y="608" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#854F0B">BAK diperbarui</text>
+            <text x="340" y="626" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#854F0B">Status pembayaran UKT</text>
+
+            <rect x="480" y="590" width="160" height="52" rx="8" fill="#e8f8f5" stroke="#1D9E75" stroke-width="1.5"/>
+            <text x="560" y="608" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#0F6E56">DKP diperbarui</text>
+            <text x="560" y="626" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#0F6E56">Status asrama</text>
+
+            <line x1="120" y1="642" x2="280" y2="694" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+            <line x1="340" y1="642" x2="340" y2="694" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+            <line x1="560" y1="642" x2="400" y2="694" stroke="#555" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+            <rect x="185" y="696" width="310" height="48" rx="8" fill="#f3f0ff" stroke="#7F77DD" stroke-width="1.5"/>
+            <text x="340" y="714" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#534AB7">Notifikasi otomatis dikirim</text>
+            <text x="340" y="732" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="10" fill="#7F77DD">ke staf biro terkait secara real-time</text>
+
+            <line x1="340" y1="744" x2="340" y2="772" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="205" y="774" width="270" height="44" rx="8" fill="#f3f0ff" stroke="#7F77DD" stroke-width="1.5"/>
+            <text x="340" y="796" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#534AB7">Log sinkronisasi disimpan di Riwayat</text>
+
+            <line x1="340" y1="818" x2="340" y2="846" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <polygon points="340,848 425,890 340,932 255,890" fill="#fff" stroke="#888" stroke-width="1.5"/>
+            <text x="340" y="882" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#333">Ada data lain</text>
+            <text x="340" y="898" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="12" font-weight="700" fill="#333">diubah?</text>
+
+            <line x1="425" y1="890" x2="630" y2="890" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr-green)"/>
+            <text x="526" y="882" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" font-weight="700" fill="#0F6E56">Ya</text>
+            <path d="M630 890 L630 190 L475 190" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-green)"/>
+
+            <line x1="340" y1="932" x2="340" y2="978" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="356" y="956" font-family="Nunito,sans-serif" font-size="10" font-weight="700" fill="#333">Tidak</text>
+
+            <ellipse cx="340" cy="998" rx="60" ry="22" fill="#f5f5f5" stroke="#555" stroke-width="1.5"/>
+            <text x="340" y="998" text-anchor="middle" dominant-baseline="central" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#333">Selesai</text>
+          </svg>
+        </div>
+        <div class="note-stripe">ℹ Sistem ini menghubungkan data BAA, BAK, dan DKP secara terpusat untuk mengurangi perbedaan informasi dan mempercepat layanan mahasiswi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function G(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  var el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',function(){G(this.dataset.s)}));
+</script>
